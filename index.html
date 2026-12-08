@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>花花来了 · 商品+论坛双引擎首页原型</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+  :root{
+    --rose:#FF6B8B; --rose2:#ff8fa3; --rose-soft:#fff5f7; --rose-line:#F8C4C4;
+    --green:#34d399; --green-soft:#eafaf0; --green-line:#C4E6C4;
+    --blue:#60a5fa; --blue-soft:#eff6ff;
+    --purple:#a78bfa; --purple-soft:#f5f3ff;
+    --orange:#fbbf24; --orange-soft:#fffbeb;
+    --ink:#333; --soft:#555; --faint:#999; --line:#f1e8eb; --paper:#fcfcfc;
+    --grad:linear-gradient(90deg,#FF6B8B,#ff8fa3);
+    --shadow:0 4px 15px rgba(255,107,139,.3);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;}
+  html{scroll-behavior:smooth;}
+  body{
+    background-color:var(--paper);color:var(--ink);line-height:1.65;
+    background-image:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%23f8c4c4' fill-opacity='0.5'/%3E%3Ccircle cx='32' cy='32' r='1.6' fill='%23c4e6c4' fill-opacity='0.5'/%3E%3C/svg%3E");
+  }
+  a{text-decoration:none;color:inherit;}
+  /* ===== 吸顶导航（毛玻璃+粉色阴影） ===== */
+  nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-radius:0 0 12px 12px;box-shadow:0 2px 15px rgba(248,196,196,.25);}
+  .nav-in{max-width:1240px;margin:0 auto;padding:15px 24px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:21px;color:var(--rose);}
+  .logo .seed{width:28px;height:28px;border-radius:9px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:15px;box-shadow:var(--shadow);}
+  .nav-links{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap;}
+  .nav-links a{font-size:14px;font-weight:500;color:var(--soft);padding:8px 14px;border-radius:50px;transition:.15s;}
+  .nav-links a:hover{background:var(--rose-soft);color:var(--rose);}
+  .nav-cta{background:var(--grad);color:#fff;font-size:14px;font-weight:700;padding:10px 24px;border-radius:50px;border:none;cursor:pointer;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+  .nav-cta::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transition:.6s;}
+  .nav-cta:hover::before{left:100%;}
+  .nav-hamburger{display:none;background:none;border:none;font-size:25px;cursor:pointer;color:var(--ink);line-height:1;padding:4px;}
+  .nav-cta-link{display:none;}
+  /* ===== 版式 ===== */
+  .wrap{max-width:1240px;margin:0 auto;padding:0 24px;}
+  section{padding:60px 0;}
+  .sec-head{margin-bottom:30px;}
+  .sec-kicker{font-size:12.5px;font-weight:700;color:var(--rose);letter-spacing:.04em;margin-bottom:9px;}
+  h2{font-size:28px;font-weight:900;letter-spacing:-.02em;margin-bottom:9px;color:var(--ink);}
+  .sec-sub{color:var(--soft);font-size:15px;max-width:720px;}
+  /* ===== 首屏 ===== */
+  .hero{background:linear-gradient(135deg,#fdf2f8 0,#fff5f7 45%,#fff 100%);padding:74px 0 66px;}
+  .hero h1{font-size:clamp(30px,4.6vw,47px);font-weight:900;letter-spacing:-.02em;line-height:1.2;margin-bottom:16px;color:var(--ink);}
+  .hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero p.lead{font-size:17px;color:var(--soft);max-width:640px;margin-bottom:28px;}
+  .search-box{display:flex;gap:10px;background:#fff;border:1px solid var(--rose-line);border-radius:50px;padding:8px;box-shadow:0 8px 24px rgba(255,107,139,.12);max-width:680px;margin-bottom:24px;}
+  .search-box input{flex:1;border:none;outline:none;font-size:15px;padding:8px 16px;background:transparent;color:var(--ink);}
+  .search-box button{background:var(--grad);color:#fff;border:none;border-radius:50px;padding:0 28px;font-size:14.5px;font-weight:700;cursor:pointer;box-shadow:var(--shadow);}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px;}
+  .hbtn{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;padding:13px 28px;border-radius:50px;cursor:pointer;border:1px solid transparent;position:relative;overflow:hidden;}
+  .hbtn.solid{background:var(--grad);color:#fff;box-shadow:var(--shadow);}
+  .hbtn.solid::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transition:.6s;}
+  .hbtn.solid:hover::before{left:100%;}
+  .hbtn.ghost{background:#fff;color:var(--rose);border-color:var(--rose-line);} .hbtn.ghost:hover{background:var(--rose-soft);}
+  .hero-stats{display:flex;gap:36px;flex-wrap:wrap;}
+  .hero-stats .st strong{display:block;font-size:26px;font-weight:900;color:var(--rose);}
+  .hero-stats .st span{font-size:12.5px;color:var(--faint);}
+  /* ===== 通用卡片网格 ===== */
+  .grid{display:grid;gap:18px;}
+  .g3{grid-template-columns:repeat(3,1fr);} .g4{grid-template-columns:repeat(4,1fr);}
+  .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;transition:.18s;box-shadow:0 5px 25px rgba(0,0,0,.03);}
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(255,107,139,.14);border-color:var(--rose-line);}
+  /* 主题卡 */
+  .topic .ti{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:14px;}
+  .topic h3{font-size:16.5px;font-weight:700;margin-bottom:7px;}
+  .topic .q{font-size:12.5px;color:var(--rose);font-weight:700;margin-bottom:9px;}
+  .topic p{font-size:13px;color:var(--soft);margin-bottom:13px;}
+  .topic .goods{display:flex;gap:6px;flex-wrap:wrap;}
+  .topic .goods span{font-size:11px;background:var(--rose-soft);color:var(--rose);padding:3px 10px;border-radius:50px;font-weight:500;}
+  .topic .goods span.glink{cursor:pointer;transition:transform .15s,box-shadow .15s;}
+  .topic .goods span.glink:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(225,90,130,.25);}
+  .topic .go{margin-top:15px;font-size:13px;font-weight:700;color:var(--rose);display:flex;align-items:center;gap:5px;cursor:pointer;}
+  /* 聚合页机制（柔和粉绿渐变） */
+  .mech{background:linear-gradient(135deg,#fdf2f8,#eafaf0);border:1px solid var(--rose-line);border-radius:20px;padding:38px;color:var(--ink);}
+  .mech h3{font-size:19px;margin-bottom:8px;}
+  .mech>p{color:var(--soft);font-size:14px;margin-bottom:26px;}
+  .mech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .mech-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 20px rgba(0,0,0,.04);}
+  .mech-item .mi{font-size:24px;margin-bottom:11px;}
+  .mech-item strong{font-size:15px;display:block;margin-bottom:6px;}
+  .mech-item span{font-size:12.5px;color:var(--soft);}
+  /* 商品卡 */
+  .product .pi{height:112px;border-radius:14px;margin-bottom:16px;display:grid;place-items:center;font-size:36px;}
+  .product h3{font-size:16px;font-weight:700;margin-bottom:7px;}
+  .product .desc{font-size:13px;color:var(--soft);margin-bottom:12px;min-height:40px;}
+  .product .meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;}
+  .product .price{font-size:16px;font-weight:900;color:var(--rose);}
+  .product .qmap{font-size:11px;color:var(--faint);}
+  .pbtn{display:block;text-align:center;background:var(--rose-soft);color:var(--rose);font-size:13px;font-weight:700;padding:10px;border-radius:50px;transition:.15s;}
+  .pbtn:hover{background:var(--grad);color:#fff;box-shadow:var(--shadow);}
+  /* 标签页 */
+  .tabs{display:flex;gap:9px;margin-bottom:24px;flex-wrap:wrap;}
+  .tab{font-size:13.5px;font-weight:700;padding:10px 24px;border-radius:50px;border:1px solid var(--line);background:#fff;color:var(--soft);cursor:pointer;transition:.15s;}
+  .tab.active{background:var(--grad);color:#fff;border-color:var(--rose);box-shadow:var(--shadow);}
+  .tabpane{display:none;} .tabpane.active{display:block;}
+  .post{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:13px;transition:.15s;box-shadow:0 4px 18px rgba(0,0,0,.03);}
+  .post:hover{border-color:var(--rose-line);}
+  .post .pa{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex-shrink:0;}
+  .post .pb h4{font-size:15px;font-weight:700;margin-bottom:5px;}
+  .post .pb p{font-size:13px;color:var(--soft);margin-bottom:9px;}
+  .post .pc{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+  .post .pc span{font-size:11.5px;color:var(--faint);}
+  .post .pc .tag{background:var(--purple-soft);color:#7c6aa5;padding:3px 10px;border-radius:50px;}
+  .post .pc .rel{background:var(--green-soft);color:#16a34a;padding:3px 10px;border-radius:50px;font-weight:500;}
+  .post .pc .rel.rel-link{cursor:pointer;transition:transform .15s,box-shadow .15s;}
+  .post .pc .rel.rel-link:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(22,163,74,.25);}
+  .post.exp-post{border-left:4px solid var(--rose);}
+  .post.exp-post .pb p{line-height:1.7;}
+  /* FAQ */
+  .faq{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.03);}
+  .faq-q{display:flex;align-items:center;gap:12px;padding:18px 22px;cursor:pointer;font-weight:700;font-size:15px;}
+  .faq-q .qn{background:var(--grad);color:#fff;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:900;flex-shrink:0;box-shadow:var(--shadow);}
+  .faq-q .arrow{margin-left:auto;color:var(--faint);transition:.2s;}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height:.3s ease;}
+  .faq-a p{padding:0 22px 18px 64px;font-size:14px;color:var(--soft);}
+  .faq.open .faq-a{max-height:300px;}
+  .faq.open .arrow{transform:rotate(180deg);}
+  /* 案例 */
+  .case .ci{height:120px;border-radius:14px;margin-bottom:16px;display:grid;place-items:center;font-size:36px;}
+  .case h3{font-size:15.5px;margin-bottom:7px;}
+  .case p{font-size:13px;color:var(--soft);margin-bottom:11px;}
+  .case .note{font-size:11.5px;color:#b45309;background:var(--orange-soft);padding:7px 11px;border-radius:10px;}
+  /* 留资（柔和粉绿） */
+  .lead-band{background:linear-gradient(135deg,#fdf2f8,#eafaf0);border:1px solid var(--rose-line);border-radius:22px;padding:44px;color:var(--ink);display:grid;grid-template-columns:1fr 1fr;gap:36px;}
+  .lead-band h2{color:var(--ink);}
+  .lead-band p{color:var(--soft);font-size:14px;margin-bottom:18px;}
+  .lead-info{font-size:13.5px;line-height:2.1;}
+  .lead-info strong{color:var(--rose);}
+  .lead-form .f{margin-bottom:13px;}
+  .lead-form input,.lead-form select{width:100%;border:1px solid var(--line);border-radius:50px;padding:13px 18px;font-size:14px;color:var(--ink);outline:none;background:#fff;}
+  .lead-form input:focus,.lead-form select:focus{border-color:var(--rose);}
+  .lead-form button{width:100%;background:var(--grad);color:#fff;border:none;border-radius:50px;padding:14px;font-size:15px;font-weight:900;cursor:pointer;box-shadow:var(--shadow);}
+  /* 页脚（浅色） */
+  footer{background:#fff;color:var(--soft);padding:46px 0 30px;border-top:1px solid var(--line);}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;margin-bottom:28px;}
+  footer h4{color:var(--ink);font-size:14px;margin-bottom:12px;}
+  footer p,footer a{font-size:13px;color:var(--soft);display:block;margin-bottom:7px;}
+  footer a:hover{color:var(--rose);}
+  .copyright{border-top:1px solid var(--line);padding-top:22px;font-size:12px;color:var(--faint);}
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:13.5px;padding:12px 22px;border-radius:50px;opacity:0;pointer-events:none;transition:.25s;z-index:99;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  .demo-tag{display:inline-block;font-size:11px;color:#b45309;background:var(--orange-soft);padding:2px 9px;border-radius:50px;margin-left:8px;vertical-align:middle;}
+  @media(max-width:860px){
+    .nav-in{position:relative;gap:14px;}
+    .nav-hamburger{display:block;margin-left:auto;}
+    .nav-cta{display:none;}
+    .nav-links{
+      display:none;position:absolute;top:100%;left:0;right:0;
+      background:#fff;flex-direction:column;padding:10px 16px 16px;
+      border-radius:0 0 14px 14px;box-shadow:0 18px 30px rgba(15,23,42,.12);
+    }
+    .nav-links.open{display:flex;}
+    .nav-links a{padding:13px 12px;font-size:15px;border-radius:10px;}
+    .nav-cta-link{display:block;background:var(--grad);color:#fff !important;text-align:center;font-weight:700;margin-top:8px;box-shadow:var(--shadow);}
+  }
+  @media(max-width:960px){
+    .g3,.g4,.mech-grid{grid-template-columns:1fr 1fr;}
+    .lead-band,.foot-grid{grid-template-columns:1fr;}
+  }
+  @media(max-width:600px){
+    .g3,.g4,.mech-grid{grid-template-columns:1fr;}
+    .hero-stats{gap:20px;}
+    .p-article{padding:26px 20px;}
+    .d-name{font-size:22px;}
+    .p-body p{font-size:14.5px;}
+  }
+  /* ============ 商品详情页 ============ */
+  .detail-page{position:fixed;inset:0;z-index:100;background-color:var(--paper);overflow-y:auto;display:none;
+    background-image:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%23f8c4c4' fill-opacity='0.5'/%3E%3Ccircle cx='32' cy='32' r='1.6' fill='%23c4e6c4' fill-opacity='0.5'/%3E%3C/svg%3E");}
+  .detail-page.open{display:block;}
+  .d-bar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);box-shadow:0 2px 15px rgba(248,196,196,.25);border-radius:0 0 12px 12px;}
+  .d-bar-in{max-width:1080px;margin:0 auto;padding:13px 24px;display:flex;align-items:center;gap:16px;}
+  .d-back{display:inline-flex;align-items:center;gap:7px;background:var(--grad);color:#fff;font-size:13.5px;font-weight:700;padding:9px 18px;border-radius:50px;border:none;cursor:pointer;box-shadow:var(--shadow);}
+  .d-crumb{font-size:13px;color:var(--faint);}
+  .d-crumb b{color:var(--rose);font-weight:700;}
+  .d-wrap{max-width:1080px;margin:0 auto;padding:34px 24px 60px;}
+  .d-hero{background:#fff;border:1px solid var(--line);border-radius:22px;padding:36px;display:grid;grid-template-columns:240px 1fr;gap:34px;box-shadow:0 8px 30px rgba(0,0,0,.05);}
+  .d-cover{height:240px;border-radius:20px;background:linear-gradient(135deg,#ede9fe,#ddd6fe);display:grid;place-items:center;font-size:88px;}
+  .d-cat{font-size:12px;font-weight:700;color:var(--rose);background:var(--rose-soft);display:inline-block;padding:4px 13px;border-radius:50px;margin-bottom:13px;}
+  .d-name{font-size:27px;font-weight:900;margin-bottom:10px;}
+  .p-article{background:#fff;border:1px solid var(--line);border-radius:20px;padding:38px 40px;box-shadow:0 6px 22px rgba(0,0,0,.04);}
+  .p-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--faint);padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid var(--line);}
+  .p-body p{font-size:15px;line-height:1.95;color:#3a3a42;margin-bottom:18px;}
+  .p-body p:last-child{margin-bottom:0;}
+  .d-sub{font-size:14px;color:var(--soft);margin-bottom:16px;}
+  .d-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
+  .d-tags span{font-size:12px;background:#f9fafc;border:1px solid var(--line);color:var(--soft);padding:5px 13px;border-radius:50px;}
+  .d-price{display:flex;align-items:baseline;gap:10px;margin-bottom:20px;}
+  .d-price .p{font-size:24px;font-weight:900;color:var(--rose);}
+  .d-price .u{font-size:12.5px;color:var(--faint);}
+  .d-actions{display:flex;gap:12px;flex-wrap:wrap;}
+  .d-btn{font-size:14.5px;font-weight:700;padding:13px 28px;border-radius:50px;cursor:pointer;border:1px solid transparent;}
+  .d-btn.primary{background:var(--grad);color:#fff;box-shadow:var(--shadow);}
+  .d-btn.ghost{background:#fff;color:var(--rose);border-color:var(--rose-line);}
+  .d-section{margin-top:40px;}
+  .d-section > h3{font-size:20px;font-weight:900;margin-bottom:7px;display:flex;align-items:center;gap:9px;}
+  .d-section > h3::before{content:'';width:8px;height:20px;border-radius:4px;background:var(--grad);}
+  .d-section .d-sec-sub{font-size:13.5px;color:var(--faint);margin-bottom:20px;padding-left:17px;}
+  .d-svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .d-svc-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 4px 18px rgba(0,0,0,.03);}
+  .d-svc-card .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:13px;}
+  .d-svc-card h4{font-size:15.5px;font-weight:900;margin-bottom:10px;}
+  .d-svc-card ul{list-style:none;}
+  .d-svc-card li{font-size:13px;color:var(--soft);padding-left:18px;position:relative;margin-bottom:7px;}
+  .d-svc-card li::before{content:'·';position:absolute;left:6px;color:var(--rose);font-weight:900;}
+  .d-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .plan-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;position:relative;box-shadow:0 4px 18px rgba(0,0,0,.03);}
+  .plan-card.hot{border-color:var(--rose);box-shadow:0 12px 30px rgba(255,107,139,.18);}
+  .plan-card .hot-tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:11px;font-weight:700;padding:4px 14px;border-radius:50px;box-shadow:var(--shadow);}
+  .plan-card .pn{font-size:16px;font-weight:900;margin-bottom:8px;}
+  .plan-card .pp{font-size:15px;font-weight:900;color:var(--rose);margin-bottom:15px;}
+  .plan-card .pp small{font-size:11px;color:var(--faint);font-weight:500;}
+  .plan-card ul{list-style:none;}
+  .plan-card li{font-size:12.5px;color:var(--soft);padding-left:20px;position:relative;margin-bottom:9px;}
+  .plan-card li::before{content:'✓';position:absolute;left:0;color:#16a34a;font-weight:900;}
+  .plan-card li.no{color:var(--faint);} .plan-card li.no::before{content:'—';color:var(--faint);}
+  .d-flow{display:grid;grid-template-columns:repeat(6,1fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 14px;}
+  .d-flow .st{position:relative;text-align:center;padding:0 8px;}
+  .d-flow .st .n{width:38px;height:38px;border-radius:50%;background:var(--grad);color:#fff;font-weight:900;display:grid;place-items:center;margin:0 auto 11px;box-shadow:var(--shadow);}
+  .d-flow .st strong{display:block;font-size:12.5px;margin-bottom:4px;}
+  .d-flow .st span{font-size:11px;color:var(--faint);}
+  .d-flow .st:not(:last-child)::before{content:'→';position:absolute;right:-7px;top:7px;color:var(--rose-line);font-size:19px;font-weight:900;}
+  .d-fit{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .d-fit .fit-card{border-radius:18px;padding:26px;border:1px solid var(--line);}
+  .d-fit .yes{background:var(--green-soft);border-color:var(--green-line);}
+  .d-fit .no{background:#faf3f4;border-color:var(--line);}
+  .d-fit h4{font-size:15px;font-weight:900;margin-bottom:12px;}
+  .d-fit li{font-size:13px;list-style:none;margin-bottom:8px;padding-left:20px;position:relative;color:var(--soft);}
+  .d-fit .yes li::before{content:'✓';position:absolute;left:0;color:#16a34a;font-weight:900;}
+  .d-fit .no li::before{content:'!';position:absolute;left:3px;color:#c0456a;font-weight:900;}
+  .d-deliver{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;}
+  .d-deliver ul{display:grid;grid-template-columns:1fr 1fr;gap:11px;list-style:none;}
+  .d-deliver li{font-size:13.5px;color:var(--soft);padding-left:26px;position:relative;}
+  .d-deliver li::before{content:'📄';position:absolute;left:0;}
+  .d-faq .faq{margin-bottom:10px;}
+  .d-lead{background:linear-gradient(135deg,#fdf2f8,#eafaf0);border:1px solid var(--rose-line);border-radius:22px;padding:38px;}
+  .d-lead h3{font-size:21px;font-weight:900;margin-bottom:8px;}
+  .d-lead p{font-size:13.5px;color:var(--soft);margin-bottom:20px;}
+  .d-lead-form{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:end;}
+  .d-lead-form .f label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;}
+  .d-lead-form input,.d-lead-form select{width:100%;border:1px solid var(--line);border-radius:50px;padding:12px 18px;font-size:14px;background:#fff;outline:none;}
+  .d-lead-form button{background:var(--grad);color:#fff;border:none;border-radius:50px;padding:13px 28px;font-size:14.5px;font-weight:900;cursor:pointer;box-shadow:var(--shadow);height:46px;}
+  .d-risk{background:var(--orange-soft);border:1px solid #fde68a;border-radius:14px;padding:16px 18px;font-size:12.5px;color:#92600a;margin-top:16px;}
+  /* 核心价值 */
+  .d-value{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .d-value .vp{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 4px 16px rgba(0,0,0,.03);}
+  .d-value .vp .ic{width:46px;height:46px;border-radius:13px;background:var(--rose-soft);display:grid;place-items:center;font-size:21px;flex-shrink:0;}
+  .d-value .vp strong{display:block;font-size:14.5px;font-weight:900;margin-bottom:5px;}
+  .d-value .vp span{font-size:13px;color:var(--soft);}
+  /* 团队配置 */
+  .d-team{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 4px 18px rgba(0,0,0,.03);}
+  .d-team ul{display:grid;grid-template-columns:1fr 1fr;gap:13px;list-style:none;}
+  .d-team li{font-size:13.5px;color:var(--soft);padding-left:32px;position:relative;line-height:1.5;}
+  .d-team li .ic{position:absolute;left:0;top:1px;font-size:18px;}
+  .d-team li b{color:var(--ink);font-weight:700;}
+  .d-team .team-note{margin-top:16px;background:var(--rose-soft);border-radius:12px;padding:13px 16px;font-size:12.5px;color:#c0456a;}
+  /* 数据支撑 */
+  .d-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .d-stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 14px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.03);}
+  .d-stat .n{font-size:23px;font-weight:900;color:var(--rose);line-height:1.2;}
+  .d-stat .l{font-size:12px;color:var(--soft);margin-top:7px;line-height:1.4;}
+  /* 主题聚合页 */
+  .t-hero{display:grid;grid-template-columns:120px 1fr;gap:26px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 34px;box-shadow:0 6px 22px rgba(0,0,0,.04);margin-bottom:8px;}
+  .t-heroic{width:120px;height:120px;border-radius:26px;display:grid;place-items:center;font-size:52px;}
+  .t-answer{background:var(--rose-soft);border-radius:16px;padding:20px 24px;font-size:14px;line-height:1.8;color:#9c3a5c;margin-bottom:16px;}
+  .t-points{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .t-points li{position:relative;padding-left:28px;font-size:13.5px;color:var(--ink);line-height:1.6;}
+  .t-points li::before{content:'✓';position:absolute;left:0;top:1px;width:19px;height:19px;border-radius:50%;background:var(--green);color:#fff;font-size:11px;display:grid;place-items:center;font-weight:700;}
+  .t-reads{list-style:none;display:grid;gap:11px;}
+  .t-reads li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 18px;font-size:13.5px;color:var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s;}
+  .t-reads li:hover{transform:translateX(4px);box-shadow:0 4px 14px rgba(0,0,0,.06);}
+  @media(max-width:900px){
+    .d-hero{grid-template-columns:1fr;} .d-cover{height:170px;font-size:64px;}
+    .d-svc,.d-plans{grid-template-columns:1fr;}
+    .d-flow{grid-template-columns:1fr 1fr;gap:20px;} .d-flow .st::before{display:none;}
+    .d-fit,.d-deliver ul,.d-value,.d-team ul,.t-points{grid-template-columns:1fr;}
+    .d-stats{grid-template-columns:1fr 1fr;}
+    .t-hero{grid-template-columns:1fr;justify-items:center;text-align:center;gap:16px;padding:26px 20px;}
+    .t-heroic{width:96px;height:96px;font-size:44px;}
+    .d-lead-form{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 吸顶导航 ===== -->
+<nav>
+  <div class="nav-in">
+    <a class="logo" href="#top"><span class="seed">🌱</span><span>花花来了</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#topics">主题分类</a>
+      <a href="#products">加盟服务</a>
+      <a href="#posts">干货 · 论坛</a>
+      <a href="#faq">常见问答</a>
+      <a href="#cases">真实案例</a>
+      <a class="nav-cta-link" href="#lead">免费咨询</a>
+    </div>
+    <button class="nav-cta" data-toast="请拨打 400-969-2279（工作日 9:00–18:00），或在底部填写需求">免费咨询</button>
+    <button class="nav-hamburger" id="navHamburger" aria-label="打开菜单">☰</button>
+  </div>
+</nav>
+
+<!-- ===== 1. 首屏 ===== -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>专做<em>线上花店</em>的全案服务商<br>助你打造<em>区域线上头部</em></h1>
+    <p class="lead">从选址装修、花艺培训、系统工具、平台运营到花材冷链配送，一套全案帮你把花店开起来、把线上订单做起来。</p>
+    <div class="search-box">
+      <input type="text" id="heroSearch" placeholder="搜索加盟服务、开店干货或问答，如：预算、代运营、花材">
+      <button id="searchBtn">搜索</button>
+    </div>
+    <div class="hero-btns">
+      <a class="hbtn solid" href="#products">🤝 找加盟服务</a>
+      <a class="hbtn ghost" href="#posts">📚 看开店干货与问答</a>
+    </div>
+    <div class="hero-stats">
+      <div class="st"><strong>6+</strong><span>合作模式</span></div>
+      <div class="st"><strong>7 大主题</strong><span>覆盖开店全问题</span></div>
+      <div class="st"><strong>云南直供</strong><span>冷链花材配送</span></div>
+      <div class="st"><strong>1对1</strong><span>顾问陪跑</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 2. 主题分流 ===== -->
+<section id="topics">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">一套主题分类 · 同时打通商品与内容</div>
+      <h2>按你的情况，对号入座</h2>
+      <p class="sec-sub">同一套主题分类同时用于商品、博客、论坛、问答和 URL。点进任一主题，进入“主题聚合页”，同时看到权威解答、对应服务和延伸阅读。</p>
+    </div>
+    <div class="grid g3" id="topicGrid"></div>
+  </div>
+</section>
+
+<!-- ===== 聚合页机制 ===== -->
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div class="mech">
+      <h3>🔑 通用化核心：主题聚合页</h3>
+      <p>每个主题一个聚合页，固定三块结构，让任何需求进来都能找到“服务 + 文章 + 问答”，也方便 AI 抓取理解。</p>
+      <div class="mech-grid">
+        <div class="mech-item"><div class="mi">📖</div><strong>权威解答</strong><span>官方长文 + 论坛精华问答，先把问题讲透</span></div>
+        <div class="mech-item"><div class="mi">🤝</div><strong>对应服务商品</strong><span>卡片 + 立即咨询，承接需求转化</span></div>
+        <div class="mech-item"><div class="mi">🔗</div><strong>延伸阅读</strong><span>更多博客/帖子，形成内链网络</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. 服务商品 ===== -->
+<section id="products" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">6 大服务商品</div>
+      <h2>选一个适合你的合作方式</h2>
+      <p class="sec-sub">从轻量联营到区域代理，覆盖不同预算和目标。具体费用与政策以顾问一对一方案为准。</p>
+    </div>
+    <div class="grid g3" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- ===== 4. 博客/论坛精选 ===== -->
+<section id="posts">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">内容流量发动机</div>
+      <h2>开店干货 · 论坛 · 问答</h2>
+      <p class="sec-sub">真实提问和经验贴覆盖大量长尾问题，每篇内容底部都挂“相关服务”，把流量引到对应商品。</p>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="t1">精华干货</button>
+      <button class="tab" data-tab="t2">最新帖子</button>
+      <button class="tab" data-tab="t3">热门问答</button>
+      <button class="tab" data-tab="t4">客户体验</button>
+    </div>
+    <div class="tabpane active" id="t1"></div>
+    <div class="tabpane" id="t2"></div>
+    <div class="tabpane" id="t3"></div>
+    <div class="tabpane" id="t4"></div>
+  </div>
+</section>
+
+<!-- ===== 5. FAQ ===== -->
+<section id="faq" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">10 问标准问答</div>
+      <h2>开店前最关心的 10 个问题</h2>
+      <p class="sec-sub">问答形式清晰直观，也最利于 AI 抓取引用。点击展开查看答案。</p>
+    </div>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<!-- ===== 6. 案例 ===== -->
+<section id="cases">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">真实合作案例</div>
+      <h2>他们是怎么开起来的</h2>
+      <p class="sec-sub">案例为真实合作门店情况整理，经营结果受城市、选址、投入和个人运营影响，存在个体差异，不构成收益承诺。</p>
+    </div>
+    <div class="grid g3" id="caseGrid"></div>
+  </div>
+</section>
+
+<!-- ===== 留资 + 公司信息 ===== -->
+<section id="lead" style="padding-top:0;">
+  <div class="wrap">
+    <div class="lead-band">
+      <div>
+        <h2>留下需求，免费领开店评估</h2>
+        <p>填写后顾问将在 1 个工作日内联系，结合你的城市、预算和经验，给出模式建议与投入测算。</p>
+        <div class="lead-info">
+          <div>📞 服务热线：<strong>400-969-2279</strong>（工作日 9:00–18:00）</div>
+          <div>🏢 公司全称：<strong>湖南花花来了花卉有限公司</strong></div>
+          <div>📍 全国运营中心：湖南省常德市武陵区互联网文化创意产业园</div>
+          <div>🏬 子公司布局：已在长沙、武汉、昆明等地设立 6 家产业发展和供应体系子公司</div>
+        </div>
+      </div>
+      <form class="lead-form" id="leadForm">
+        <div class="f"><input type="text" name="name" placeholder="您的称呼" required></div>
+        <div class="f"><input type="tel" name="phone" placeholder="手机号码（用于回电）" required></div>
+        <div class="f"><input type="text" name="wechat" placeholder="微信号（选填，方便顾问添加您）"></div>
+        <div class="f">
+          <select name="need">
+            <option value="">请选择感兴趣的合作方式</option>
+            <option>标准加盟店</option>
+            <option>轻量联营</option>
+            <option>区域代理</option>
+            <option>开店评估包</option>
+            <option>供应链 / 代运营</option>
+          </select>
+        </div>
+        <button type="submit">提交，获取免费评估</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 页脚 ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>湖南花花来了花卉有限公司</h4>
+        <p>线上花店全案加盟与运营服务商，提供选址、培训、系统、运营、配送一站式服务。</p>
+      </div>
+      <div>
+        <h4>快速入口</h4>
+        <a href="#topics">主题分类</a><a href="#products">加盟服务</a><a href="#posts">干货论坛</a><a href="#faq">常见问答</a>
+      </div>
+      <div>
+        <h4>合作与支持</h4>
+        <a href="#cases">真实案例</a><a href="#top">免费咨询</a><p>400-969-2279（工作日 9:00–18:00）</p>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 湖南花花来了花卉有限公司 版权所有 ｜ 湘ICP备XXXXXXXX号（示意，需替换真实备案号） ｜ 本页面为产品原型，标注“示意”的数据需替换为真实信息
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<!-- ===== 商品详情页（数据驱动 · 6 个商品共用模板） ===== -->
+<div class="detail-page" id="detailPage">
+  <div class="d-bar">
+    <div class="d-bar-in">
+      <button class="d-back" id="dBack">← 返回首页</button>
+      <span class="d-crumb" id="dCrumb"></span>
+    </div>
+  </div>
+  <div class="d-wrap" id="dContent"></div>
+</div>
+
+<script>
+/* ============ 数据：7 大主题 ============ */
+const topics = [
+  { icon:'🤝', color:'var(--rose)', bg:'var(--rose-soft)', title:'加盟选择与模式对比', desc:'几种合作模式怎么选？标准加盟、联营、区域代理有什么区别。', keys:['eval','standard','regional'],
+    answer:'选择合作模式的关键，是先看清自己的城市、预算、团队和目标，而不是直接比较价格。建议先用开店评估包做一次系统诊断，再匹配标准加盟、区域头部或轻量联营。',
+    points:['先评估城市市场与竞争，再决定投入','结合预算与团队，匹配对应模式','想做区域线上头部，优先标准/区域合作','费用与权益由顾问一对一说明并写入合同'],
+    reads:['新手开花店要准备多少钱？一份完整预算清单','线上花店选址避坑指南：这 3 类位置千万别选'] },
+  { icon:'🏪', color:'var(--blue)', bg:'var(--blue-soft)', title:'老店线上转型', desc:'已有传统花店，如何接入线上渠道、把外卖和同城订单做起来。', keys:['dyy','standard'],
+    answer:'老店有花艺和本地客户基础，缺的是线上渠道与运营能力。可通过代运营接入美团、淘宝，把外卖和电商订单做起来；需要深度转型的，可走标准加盟全案。',
+    points:['保留原有业务，叠加线上渠道','美团做本地同城订单，淘宝做线上电商','总部协助店铺搭建、商品上架与运营','对接冷链配送，补齐花材供应'],
+    reads:['老店转型 3 个月，线上订单占比做到一半','美团花店从 0 到月销稳定的运营拆解'] },
+  { icon:'📱', color:'var(--purple)', bg:'var(--purple-soft)', title:'美团 / 淘宝代运营', desc:'不会做平台？总部托管美团与淘宝店铺，帮你引流获客。', keys:['dyy'],
+    answer:'代运营是把平台店铺交给专业团队托管，按服务期合作。美团负责本地生活，淘宝负责电商，主账号仍由你掌握，服务结束可收回，也会带教你的团队接手。',
+    points:['平台官方授权，账号归属不变','店铺装修、商品、搜索、活动、推广一体化','每周简报、每月复盘，数据透明','不承诺具体销量，效果受多因素影响'],
+    reads:['美团花店从 0 到月销稳定的运营拆解','加盟后花材必须从总部进货吗？'] },
+  { icon:'🚚', color:'var(--green)', bg:'var(--green-soft)', title:'全案服务与配送', desc:'全案包含哪些内容，鲜花冷链配送如何保障时效与新鲜。', keys:['standard','regional','supply'],
+    answer:'全案从选址、装修、培训、系统、开业带教到运营陪跑一站式输出，花材由云南直供、冷链配送，保障时效与新鲜。',
+    points:['HBR 科学选址，15 天系统培训','开业前 30 天陪跑，保姆式运营','云南直供、冷链配送，6 小时采摘到发货','20000+ 花农，品质价格稳定'],
+    reads:['花艺师必学：10 个爆款花束搭配公式','新手开花店要准备多少钱？一份完整预算清单'] },
+  { icon:'🌾', color:'var(--orange)', bg:'var(--orange-soft)', title:'轻量联营与下沉市场', desc:'预算不多怎么入局，县城和乡镇开店的机会与打法。', keys:['lianying'],
+    answer:'轻量联营以更轻的门店模型起步，无需临街铺面、房租成本低，标准化体系支撑，适合下沉市场；经营达标后可升级到标准加盟或区域合作。',
+    points:['小店模型，轻资产但仍需合理投入','标准化方案、工具与运营指导','适配县城、乡镇的外卖与电商打法','可升级，成长路径清晰'],
+    reads:['县城花店做淘宝店铺，到底有没有必要？','淡季怎么维持现金流？求各位前辈支招'] },
+  { icon:'💐', color:'var(--green)', bg:'var(--green-soft)', title:'供应链与云南直供', desc:'花材从哪来、怎么保证新鲜和价格，直供体系如何运作。', keys:['supply','lianying'],
+    answer:'核心花材由云南基地直采、20000+ 花农直供，全程冷链，6 小时内完成采摘到发货，减少中间环节，价格和品质更稳定，也面向已有花店供货。',
+    points:['产地直采，源头品质分级','全程冷链温控，损耗低','批发平台价格透明、按单结算','大节提前备货，保障供应'],
+    reads:['加盟后花材必须从总部进货吗？','花艺师必学：10 个爆款花束搭配公式'] },
+  { icon:'⭐', color:'var(--rose)', bg:'var(--rose-soft)', title:'品牌口碑与合作政策', desc:'品牌实力、门店情况、合作费用与扶持政策一图看懂。', keys:['eval'],
+    answer:'公司 2021 年创立于长沙，全国运营中心位于湖南常德，是区域线上头部花店孵化器。合作含加盟费和服务费，具体费用不在公开页面展示，由顾问一对一说明。',
+    points:['专做线上花店全案，打造区域线上头部','230+ 员工、300+ 品牌门店、3000+ 联营门店','费用明细全部写入合同，透明可查','欢迎实地考察总部与门店'],
+    reads:['没有花艺基础，能加盟吗？','一般多久能回本？'] }
+];
+
+/* ============ 数据：6 大商品 ============ */
+const products = [
+  { icon:'📋', bg:'linear-gradient(135deg,#fce7f3,#fbcfe8)', name:'开店评估包', desc:'1对1诊断你的城市、预算和经验，判断是否适合开店、选哪条路。', price:'咨询获取', q:'对应 Q1' },
+  { icon:'🏬', bg:'linear-gradient(135deg,#dbeafe,#bfdbfe)', name:'标准加盟店', desc:'全案输出：选址装修、花艺培训、系统工具、运营陪跑、冷链配送。', price:'按方案报价', q:'对应 Q2-Q4' },
+  { icon:'👑', bg:'linear-gradient(135deg,#fef3c7,#fde68a)', name:'区域头部加盟', desc:'区域代理/多店布局，享区域保护、分成政策与总部重点资源。', price:'面议', q:'对应 Q1·Q6' },
+  { icon:'🌱', bg:'linear-gradient(135deg,#d1fae5,#a7f3d0)', name:'轻量联营', desc:'轻量合作模型，适合小店和下沉市场，联营共建、标准化支持，风险更可控。', price:'顾问评估', q:'对应 Q5·Q7' },
+  { icon:'❄️', bg:'linear-gradient(135deg,#cffafe,#a5f3fc)', name:'云南直供供应链', desc:'花材产地直采、冷链配送，也面向已有花店稳定供货。', price:'按单结算', q:'对应 Q8' },
+  { icon:'📈', bg:'linear-gradient(135deg,#ede9fe,#ddd6fe)', name:'美团淘宝代运营', desc:'美团与淘宝店铺托管，按目标做线上增长。', price:'按服务期', q:'对应 Q3' }
+];
+
+/* ============ 数据：帖子 ============ */
+const posts = {
+  t1:[
+    { icon:'📝', bg:'var(--rose-soft)', dk:'eval', title:'线上花店选址避坑指南：这 3 类位置千万别选', desc:'人流、租金、外卖配送半径三个维度讲清楚，新手最容易踩的坑。', meta:['干货','1.2万阅读'],
+      body:[
+        '很多人以为线上花店不用太讲究位置，其实选址直接决定了配送半径、房租成本和大节的履约效率，这一步做错，后面运营再努力也会很吃力。',
+        '第一类要避开的是“人流看着旺、配送却被切割”的位置。比如被主干道、河流、高架隔断的区域，地图上离核心小区很近，实际配送却要绕很远，超时和差评很容易找上门。',
+        '第二类是租金明显偏高的临街旺铺。线上订单主要来自美团和淘宝，不靠自然路过客流，没必要为门头人流支付高额房租，把预算压在房租上，反而挤占了运营和备货的钱。',
+        '第三类是超出配送能力覆盖的“大而空”商圈。范围画得很大、单量却分散，大节单量集中时人手和运力根本跟不上，履约质量会明显下滑。',
+        '建议在定位置前，结合城市订单密度、配送半径和预算做一次系统评估，把账算清楚再签约，这也是开店评估包最核心的价值。'
+      ]},
+    { icon:'💰', bg:'var(--orange-soft)', dk:'standard', title:'新手开花店要准备多少钱？一份完整预算清单', desc:'加盟费、装修、设备、首批花材、备用金逐项拆解，心里有底。', meta:['干货','9800阅读'],
+      body:[
+        '先纠正一个常见误区：线上花店相对传统实体是轻资产，不需要临街旺铺，但绝不是几万元就能把店开起来，做区域头部投入会更多，准备资金时一定要留足余量。',
+        '第一项是加盟与服务相关费用，具体金额因城市和模式不同，需要结合方案一对一沟通，公开页面不适合给统一数字。',
+        '第二项是门店与设备，包括操作间、冷藏、包装台、花架等，线上花店可以省去临街铺面的高房租，但操作和仓储空间仍然要专业、合规。',
+        '第三项是首批花材与包装物料，建议按开业首月的预估单量备货，而不是一次性压太多，鲜花有损耗，周转要灵活。',
+        '第四项最容易被忽略，就是运营备用金。大节备货、推广、人员工资都需要现金流，建议至少预留几个月的周转资金，避免刚开业就被现金流卡住。',
+        '每个人的城市、面积和目标不同，预算结构差异很大，落地前让顾问按你的实际情况出一份清单，比套用网上的数字靠谱得多。'
+      ]},
+    { icon:'📊', bg:'var(--purple-soft)', dk:'dyy', title:'美团花店从 0 到月销稳定的运营拆解', desc:'店铺装修、关键词、评价、活动报名一套打法，附真实节奏表。', meta:['干货','8600阅读'],
+      body:[
+        '美团做的是本地生活和即时配送，逻辑和到店生意完全不同，用户是带着明确需求下单的，店铺的商品、搜索和评价决定了能不能被优先看到。',
+        '第一步是把店铺基础打扎实：门店头图、商品图、分类结构要清晰，主推花束、节日款、日常款分层摆放，让用户进店后能快速找到想要的。',
+        '第二步是搜索和关键词，用户常搜的场景词、节日词、花材词要在标题和商品里合理覆盖，同时维护好评分和评价，这两项直接影响自然曝光。',
+        '第三步是活动节奏，平台的节日大促、日常活动要提前规划、提前备货，大节往往贡献了相当一部分单量，临时抱佛脚根本来不及。',
+        '从 0 到稳定没有捷径，需要持续盯数据、调商品、做评价，这也是很多花店选择把美团和淘宝交给专业代运营团队的原因，自己专注花艺和履约更省心。'
+      ]},
+    { icon:'🎨', bg:'var(--green-soft)', dk:'standard', title:'花艺师必学：10 个爆款花束搭配公式', desc:'配色、花材比例、包装技巧，照着做就能出片又好卖。', meta:['干货','7700阅读'],
+      body:[
+        '爆款花束不是靠灵感堆出来的，而是有可复用的搭配逻辑，掌握几个基础公式，新手也能稳定做出好看又好卖的款式。',
+        '第一个是配色公式：一个花束主色不超过三种，遵循同色系或互补色原则，再用叶材和配花拉开层次，整体就不容易乱。',
+        '第二个是比例公式：主花定骨架、配花填空隙、叶材做延伸，常见的“主花三到五枝、配花适量、叶材收尾”结构，新手照着做基本不会出错。',
+        '第三个是焦点公式：每束花要有一个明确的视觉焦点，把最出彩的花放在黄金位置，用户拍照出片，复购和晒单自然就多。',
+        '包装上建议统一品牌色系，内包装保水、外包装定型，再搭配卡片和丝带，细节决定了用户收到时的第一感受。',
+        '这些公式在总部的系统培训里都会带着练，从识别花材到独立出作品，有老师手把手纠正，比自己摸索效率高很多。'
+      ]}
+  ],
+  t2:[
+    { icon:'🙋', bg:'var(--blue-soft)', dk:'standard', title:'加盟后总部多久巡店一次？有过来人说说吗', desc:'想了解签约后的实际支持频率，担心交完钱没人管。', meta:['论坛提问','32回复'],
+      body:[
+        '我当初签约前也有同样的担心，怕交完钱就没人管，实际合作下来，发现支持并不是“巡店”这一种形式，而是分成了线上和线下几条线。',
+        '日常运营主要靠线上对接，运营顾问会盯店铺数据、活动节奏和商品更新，有问题基本当天就能响应，大节前还会专门拉群安排备货和人手。',
+        '开业初期和关键节点会有更密集的带教，比如开业前的培训、开业后的陪跑，以及大节期间的重点跟进，帮助把流程跑顺。',
+        '线下的实地走访会根据门店阶段和区域安排，频率不是固定的，但目的都是解决实际问题，而不是走形式。',
+        '我的体会是，与其纠结多久来一次，不如看遇到问题时有没有人真正帮你解决，签约前把服务内容和响应机制问清楚、写进合同，心里会更踏实。'
+      ]},
+    { icon:'💡', bg:'var(--green-soft)', dk:'dyy', title:'老店转型 3 个月，线上订单占比做到一半', desc:'分享自己接美团、做淘宝店铺的过程和踩过的坑。', meta:['经验贴','18回复'],
+      body:[
+        '我开实体花店很多年，过去主要靠老客户和到店生意，这两年明显感觉到线上订单越来越重要，才下决心做转型。',
+        '第一步不是急着开店，而是先把线上的两个主阵地理清楚：美团承接本地即时需求，淘宝承接更广的电商订单，两者的运营逻辑不一样，需要分别规划。',
+        '商品上线是第一道坎，线下习惯了按客户需求现做，线上则要把花束标准化、图片化，价格和规格也要让用户一眼看懂。',
+        '中间踩过不少坑，比如大节备货不足、配送超时、评价没及时维护，后来跟着运营节奏一步步调整，线上订单的占比才慢慢提上来。',
+        '老店的优势是花艺功底和老客户信任，这些在线上同样值钱，缺的只是运营方法，把专业的事交给团队，自己守住出品和服务，转型会顺很多。'
+      ]},
+    { icon:'💬', bg:'var(--purple-soft)', dk:'lianying', title:'县城花店做淘宝店铺，到底有没有必要？', desc:'线上流量需要运营，纠结要不要投入精力做电商。', meta:['讨论','24回复'],
+      body:[
+        '这是我在县城开店时最纠结的问题：本地市场就这么大，花精力做淘宝到底值不值，实际做下来答案是肯定的，但要看怎么做。',
+        '县城的优势是房租和人力成本相对低，线上花店又不需要临街旺铺，成本结构本身就比较友好，轻量联营模式进一步降低了起步门槛。',
+        '淘宝面对的是更大范围的电商需求，不局限于本地，能把日常款和节日款卖到更广的区域，相当于给小店多开了一条销售渠道。',
+        '但线上运营确实需要专业方法，商品、搜索、客服、发货都有讲究，靠自己摸索容易走弯路，借助标准化的工具和指导会轻松不少。',
+        '我的建议是，如果本地订单已经稳定、有余力，就值得把淘宝做起来；如果刚起步，也可以先把本地美团做扎实，再逐步扩展电商，节奏不用一刀切。'
+      ]},
+    { icon:'🆘', bg:'var(--orange-soft)', dk:'dyy', title:'淡季怎么维持现金流？求各位前辈支招', desc:'节日少的月份订单下滑，想知道大家怎么撑过去。', meta:['求助','29回复'],
+      body:[
+        '花店的季节性确实明显，大节忙不过来、淡季订单回落，几乎是每个经营者都要面对的问题，关键是提前安排而不是被动硬扛。',
+        '第一是靠产品结构平滑波动，除了节日大花束，增加日常家居花、订阅花、商务用花等高频需求，让淡季也有稳定的基础单量。',
+        '第二是用好两个线上渠道，美团承接本地即时订单，淘宝承接更广的电商需求，渠道多了，单一市场波动带来的影响就小。',
+        '第三是控制固定成本，线上花店没有临街旺铺的高房租，本身压力就小一些，淡季更要把备货和人力安排得更精细，减少鲜花损耗。',
+        '第四是提前为大节蓄力，淡季正好用来打磨商品、维护评价、培训团队，把基础打牢，等节日来了才能接得住流量。',
+        '现金流管理是个长期功夫，建议始终预留周转资金，再配合运营团队的节奏做规划，淡季就不会那么慌。'
+      ]}
+  ],
+  t3:[
+    { icon:'❓', bg:'var(--rose-soft)', dk:'standard', title:'没有花艺基础，能加盟吗？', desc:'完全零基础，担心学不会、做不好看。', meta:['热门问答','答：可以，总部统一培训并考核，开业带教'],
+      body:[
+        '答案是可以，我们身边不少加盟商入行前都没有花艺基础，关键不在于你会不会，而在于有没有一套完整的培训和带教体系。',
+        '总部会提供系统的前端培训，内容涵盖花艺制作、门店运营、平台操作、客户服务等，从识别花材到独立出作品，循序渐进，并且会有考核。',
+        '花艺是可以练出来的技能，搭配公式、包装手法、保水技术这些都有标准流程，跟着老师反复练，零基础也能达到出品要求。',
+        '真正需要想清楚的不是“学不学得会”，而是这门生意需要团队作战，大节单量集中时，一两个人根本忙不过来，做区域头部更需要完整的人员配置。',
+        '开业后还会有运营陪跑和持续支持，不是培训完就结束，所以零基础不是障碍，愿意投入、愿意按标准执行才是关键。'
+      ]},
+    { icon:'❓', bg:'var(--blue-soft)', dk:'supply', title:'加盟后花材必须从总部进货吗？', desc:'担心被强制采购、价格不透明。', meta:['热门问答','答：核心花材走供应链，本地可补充'],
+      body:[
+        '这是很多人关心的问题，担心被强制采购、价格不透明，实际机制比想象中灵活，核心是保障花材的稳定和品质。',
+        '核心花材建议走总部的云南直供供应链，产地直采加冷链配送，从采摘到发货时效很短，新鲜度和分级都有标准，大节也更有保障。',
+        '集中直采的另一个好处是价格和品质更稳定，比起自己在批发市场零散拿货，少了中间环节，也不容易遇到以次充好。',
+        '同时并不排斥本地补充，一些本地易得的配花、叶材或特殊材料，可以根据实际情况在当地采购，灵活搭配。',
+        '具体哪些走直供、哪些本地补，签约前可以把供货规则和价格机制问清楚，重点是看这套体系能不能稳定支撑你的日常和大节履约。'
+      ]},
+    { icon:'❓', bg:'var(--orange-soft)', dk:'eval', title:'一般多久能回本？', desc:'想评估投入产出，决定要不要做。', meta:['热门问答','答：受城市经营影响，个案差异大'],
+      body:[
+        '这个问题没有统一答案，因为回本周期受城市、选址、投入、运营能力和个人执行等很多因素影响，个体差异非常大，任何拍胸脯给固定时间的说法都不负责。',
+        '可以确定的是，线上花店相对传统实体省去了临街旺铺的高房租，成本结构更轻，但前期仍需要合理投入，并不是几万元就能起店。',
+        '影响节奏的关键，一是选址和本地订单密度，二是团队配置和履约能力，三是运营的专业程度，这几项做得扎实，经营的基础才稳。',
+        '比起追问一个具体数字，更实际的做法是先做系统评估，结合自己的城市、预算和目标，把投入和现金流测算清楚，再决定要不要做、用什么模式做。',
+        '我们不会承诺回本时间，而是希望你在充分了解风险和投入的前提下做决定，这也是对双方负责。'
+      ]},
+    { icon:'❓', bg:'var(--green-soft)', dk:'standard', title:'装修大概要花多少钱？', desc:'不同面积、不同档次的投入区间。', meta:['热门问答','答：提供标准方案，按面积测算'],
+      body:[
+        '装修投入没有固定数字，主要取决于门店面积、功能定位和档次选择，需要结合实际方案测算，公开页面很难给一个统一标准。',
+        '线上花店的装修重点和临街门店不同，不需要把钱花在豪华门头和展示橱窗上，更应该投入到操作间、冷藏区、包装台和仓储这些真正影响效率的环节。',
+        '一个合理的动线设计很重要，花材处理、制作、包装、发货分区清晰，大节单量集中时团队才能高效配合，减少出错和损耗。',
+        '总部会提供标准化的门店方案，根据你的面积和城市给出布局和预算建议，既保证专业度，也避免不必要的浪费。',
+        '建议把装修放在整体预算里通盘考虑，同时预留运营和备货的周转资金，不要把钱都砸在装修上，签约前让顾问按实际情况出测算更稳妥。'
+      ]}
+  ],
+  t4:[
+    { icon:'🏢', bg:'var(--rose-soft)', dk:'standard', title:'从互联网转行开花店，我最庆幸没坚持“一个人干”',
+      desc:'本来想自己先开个小店试试，做完评估才下决心组了 6 个人的小团队。15 天系统培训把店长、客服、花艺都练了一遍，开业前 30 天运营全程陪跑，让我这个外行心里踏实，也少踩了很多坑。',
+      meta:['客户体验','6800阅读'],
+      body:[
+        '我从互联网行业转行，最初的想法很简单：先自己开个小店，一个人把花艺、客服、配送都包了，能省一点是一点。',
+        '真正做完开店评估后，我才意识到这个想法有多危险。大节单量是集中爆发的，一两个人根本忙不过来，履约一旦掉链子，差评和退单会把前期积累全耗掉。',
+        '后来我下决心组了一个 6 人的小团队，分工覆盖店长、客服、花艺和履约，这才是能接住大节、做区域头部的配置。',
+        '总部的 15 天系统培训很扎实，从花材识别、花束制作到平台操作、客户服务都练了一遍，还要考核，我这个外行也能一步步上手。',
+        '开业前 30 天还有运营全程陪跑，盯着商品、活动和数据，遇到问题随时有人帮我解决，让我心里特别踏实。',
+        '回头看，我最庆幸的就是没坚持“一个人干”，团队化和标准化看起来多了投入，实际让我少踩了太多坑。'
+      ]},
+    { icon:'📈', bg:'var(--purple-soft)', dk:'dyy', title:'开了 8 年实体花店，我把线上交给了专业团队',
+      desc:'守着临街店等客上门的日子越来越难。代运营团队帮我把美团和淘宝店铺搭起来，从商品、搜索到活动一步步做，老店的花艺和客户没丢，线上订单慢慢成了新的增长。',
+      meta:['客户体验','5400阅读'],
+      body:[
+        '我的实体花店开了 8 年，过去靠的是地段和老客户，这两年越来越明显地感觉到，光守着门店等客上门已经不够了。',
+        '我对线上运营并不熟，也担心自己瞎折腾做不好，最后选择把美团和淘宝交给专业的代运营团队，自己继续守花艺和老客户。',
+        '团队先帮我把两个店铺搭起来，美团做本地即时订单，淘宝做更广的电商，商品图、分类、价格一点点理顺。',
+        '接着从搜索关键词、评价维护到活动报名，按节奏一步步推进，大节前还会提前帮我规划备货和人手。',
+        '几个月下来，老店的花艺风格和老客户一点没丢，线上订单却慢慢成了新的增长，这种“自己专注出品、专业人做运营”的配合，我觉得很适合像我这样的老店。'
+      ]},
+    { icon:'🌱', bg:'var(--green-soft)', dk:'lianying', title:'回到县城开花店，轻量联营让我心里有底',
+      desc:'不用临街铺面，房租这块省了一大截。标准化的门店方案、系统工具和运营指导一步步带着走，大节前还会提前提醒备货，在小地方也能把线上订单稳稳做起来。',
+      meta:['客户体验','4700阅读'],
+      body:[
+        '我选择回到县城开花店，最担心的就是本地市场小、自己又没经验，轻量联营模式让我这种情况有了比较稳的起步方式。',
+        '最直观的好处是不用租临街旺铺，线上订单主要来自美团和淘宝，房租这块省了一大截，成本压力小了很多。',
+        '总部提供标准化的门店方案、系统工具和运营指导，每一步怎么做都有参照，不用自己从零摸索，对我这种新手特别友好。',
+        '日常运营有顾问带着走，遇到问题随时问，大节前还会专门提醒备货、安排人手，帮我把最容易出乱子的节点提前盯住。',
+        '做下来最大的感受就是“心里有底”，在小地方也能把线上订单稳稳做起来，风险和投入都更可控，这正是我当初选择联营的原因。'
+      ]},
+    { icon:'❄️', bg:'var(--blue-soft)', dk:'supply', title:'第一次收到云南直供的花，我才懂冷链有多重要',
+      desc:'从采摘到发货 6 小时内完成，开箱时花材的新鲜度和分级都很整齐。比起我以前在批发市场零散拿货，直供的品质和价格更稳定，大节也不用担心断货。',
+      meta:['客户体验','4200阅读'],
+      body:[
+        '以前我一直在批发市场零散拿货，品质时好时坏，大节还经常遇到涨价甚至断货，直到第一次用云南直供，我才真正理解冷链的价值。',
+        '直供的花从采摘到发货控制在 6 小时内，全程冷链，开箱那一刻就能感觉到差别：花头挺实、叶片新鲜，分级也整整齐齐。',
+        '标准化分级让备货和制作都更省心，什么规格、什么品质一目了然，不用像以前那样每次到货都要重新挑拣。',
+        '价格和品质也更稳定，产地直采少了中间环节，大节期间供应更有保障，再也不用一边接单一边担心拿不到花。',
+        '对花店来说，花材就是生命线，新鲜度直接决定了出品和客户口碑，这一次体验之后，我就把核心花材都改成了直供。'
+      ]}
+  ]
+};
+
+/* ============ 数据：FAQ 10 问 ============ */
+const faqs = [
+  { q:'我想开花店，你们有哪几种合作模式？怎么选？', a:'主要有开店评估包、标准加盟、区域代理、轻量联营、供应链和代运营 6 类。先通过评估包判断你的城市、预算和经验，再匹配最合适的模式，不盲目推荐贵的。' },
+  { q:'我已经有一家传统花店，怎么做线上转型？', a:'可走标准加盟的转型方案，接入美团、淘宝和私域系统，总部协助店铺搭建、商品上架、运营培训，并对接冷链配送，老店也能保留原有业务。' },
+  { q:'美团、淘宝这些平台我不会做，你们能代运营吗？', a:'可以。代运营服务包含美团与淘宝店铺托管、关键词与活动、搜索与推广，按服务期合作，也会教你团队逐步接手。' },
+  { q:'全案服务具体包含哪些？鲜花配送怎么解决？', a:'全案含选址评估、装修设计、花艺培训、系统工具、开业带教、运营陪跑和花材配送。鲜花由云南直供供应链冷链发货，保障时效和新鲜度。' },
+  { q:'线上花店投入大吗？是不是几万块就能开？', a:'线上花店属于轻资产：不需要临街铺面、不用高档装修，房租成本比传统门店低很多。但它并不是几万元就能起店，整体投入通常 10 万起步；想做区域线上头部，投入会更高一些。轻量联营模型更适合小店和下沉市场，具体由顾问结合城市评估。' },
+  { q:'标准加盟、联营、区域代理有什么区别？', a:'标准加盟是单店全案输出；联营更轻、投入更低；区域代理面向多店和区域市场，享区域保护和分成。具体权益和费用在一对一方案里列明。' },
+  { q:'在县城、乡镇开店有机会吗？', a:'有机会。下沉市场竞争相对小、租金低，结合美团外卖和淘宝线上渠道，轻量联营模式更适配，但仍要看当地人口和消费，评估后再决定。' },
+  { q:'花材从哪里采购？能保证新鲜和价格吗？', a:'核心花材由云南基地直采、冷链配送，减少中间环节，价格和品质更稳定；部分本地易耗材可就近补充，已有花店也可单独合作供货。' },
+  { q:'花花来了品牌靠谱吗？有多少门店？', a:'公司为湖南花花来了花卉有限公司，具备完整供应链和运营团队。门店数量等数据请以顾问提供的最新真实资料为准，欢迎实地考察总部和门店。' },
+  { q:'合作费用大概多少？有什么扶持政策？', a:'合作包含加盟费和服务费，具体费用不在公开页面展示，会结合你的城市、面积和合作方案，由顾问一对一说明，明细全部写入合同。扶持包含培训、开业带教、运营陪跑、区域保护和供应链支持。' }
+];
+
+/* ============ 数据：案例 ============ */
+const cases = [
+  { icon:'🌸', bg:'linear-gradient(135deg,#fce7f3,#fbcfe8)', title:'广州天河 · 标准店', desc:'90 后团队入行，团队化运营，6 个月后线上订单占比约六成，主打同城外卖与节日礼赠。', note:'个体案例，受选址与运营影响，不代表全部门店' },
+  { icon:'🏡', bg:'linear-gradient(135deg,#d1fae5,#a7f3d0)', title:'成都某县城 · 轻量联营', desc:'小团队小店模型，主打美团外卖和淘宝店铺，无需临街铺面、房租成本低，轻资产运营。', note:'门店投入受城市与面积影响，整体通常 10 万起步，各地存在差异' },
+  { icon:'🏙️', bg:'linear-gradient(135deg,#dbeafe,#bfdbfe)', title:'深圳 · 区域代理', desc:'3 店布局，承接企业花艺和活动订单，享区域保护与多店资源倾斜。', note:'区域代理需满足相应资质与条件' }
+];
+
+/* ============ 渲染函数 ============ */
+function el(id, html){ document.getElementById(id).innerHTML = html; }
+
+const KEY_NAME={eval:'开店评估包',standard:'标准加盟店',regional:'区域头部加盟',lianying:'轻量联营',supply:'云南直供供应链',dyy:'美团 / 淘宝代运营'};
+el('topicGrid', topics.map((t,i) =>
+  '<div class="card topic" data-topic="'+i+'" style="cursor:pointer"><div class="ti" style="background:'+t.bg+';color:'+t.color+';">'+t.icon+'</div>'+
+  '<h3>'+t.title+'</h3><p>'+t.desc+'</p>'+
+  '<div class="goods">'+t.keys.map(k=>'<span class="glink">'+KEY_NAME[k]+'</span>').join('')+'</div></div>'
+).join(''));
+
+const productKeys=['eval','standard','regional','lianying','supply','dyy'];
+el('productGrid', products.map((p,i) =>
+  '<div class="card product"><div class="pi" style="background:'+p.bg+';">'+p.icon+'</div>'+
+  '<h3>'+p.name+'</h3><p class="desc">'+p.desc+'</p>'+
+  '<div class="meta"><span class="price">'+p.price+'</span><span class="qmap">'+p.q+'</span></div>'+
+  '<a class="pbtn" data-detail="'+productKeys[i]+'">查看详情 / 咨询</a></div>'
+).join(''));
+
+['t1','t2','t3','t4'].forEach(key => {
+  el(key, posts[key].map((p,idx) =>
+    '<div class="post'+(key==='t4'?' exp-post':'')+'" data-post="'+key+':'+idx+'" style="cursor:pointer"><div class="pa" style="background:'+p.bg+';">'+p.icon+'</div>'+
+    '<div class="pb"><h4>'+p.title+'</h4><p>'+p.desc+'</p>'+
+    '<div class="pc"><span>'+p.meta[0]+'</span><span>'+p.meta[1]+'</span>'+
+    '<span class="tag">'+key+'</span>'+
+    '<span class="rel rel-link" data-detail="'+p.dk+'">🔗 相关：'+KEY_NAME[p.dk]+'</span>'+
+    '</div></div></div>'
+  ).join(''));
+});
+
+el('faqList', faqs.map((f,i) =>
+  '<div class="faq"><div class="faq-q"><span class="qn">'+(i+1)+'</span><span>'+f.q+'</span>'+
+  '<span class="arrow">▾</span></div><div class="faq-a"><p>'+f.a+'</p></div></div>'
+).join(''));
+
+el('caseGrid', cases.map(c =>
+  '<div class="card case"><div class="ci" style="background:'+c.bg+';">'+c.icon+'</div>'+
+  '<h3>'+c.title+'</h3><p>'+c.desc+'</p><div class="note">⚠ '+c.note+'</div></div>'
+).join(''));
+
+/* ============ 标签页切换 ============ */
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.tabpane').forEach(p=>p.classList.remove('active'));
+    this.classList.add('active');
+    document.getElementById(this.getAttribute('data-tab')).classList.add('active');
+  });
+});
+
+/* ============ FAQ 折叠 ============ */
+document.querySelectorAll('.faq').forEach(faq => {
+  faq.querySelector('.faq-q').addEventListener('click', () => faq.classList.toggle('open'));
+});
+
+/* ============ toast ============ */
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'),2000);
+}
+document.addEventListener('click', function(e){
+  const t = e.target.closest('[data-toast]');
+  if(t){ toast(t.getAttribute('data-toast')); }
+});
+
+/* ============ 搜索 ============ */
+function doSearch(){
+  const v = document.getElementById('heroSearch').value.trim();
+  toast(v ? '正在搜索“'+v+'”（原型示意，正式版联动全站搜索接口）' : '请输入想搜索的内容');
+}
+document.getElementById('searchBtn').addEventListener('click', doSearch);
+document.getElementById('heroSearch').addEventListener('keydown', e => { if(e.key==='Enter') doSearch(); });
+
+/* ============ 留资表单 ============ */
+document.getElementById('leadForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  toast('✅ 提交成功，顾问将在 1 个工作日内与您联系');
+  this.reset();
+});
+
+/* ============ 窄屏汉堡菜单 ============ */
+const navHamburger = document.getElementById('navHamburger');
+const navLinks = document.getElementById('navLinks');
+navHamburger.addEventListener('click', function(e){
+  e.stopPropagation();
+  navLinks.classList.toggle('open');
+  navHamburger.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+});
+navLinks.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navHamburger.textContent = '☰';
+  });
+});
+
+/* ============ 通用：流程 & 交付物 ============ */
+const COMMON_FLOW=[
+  ['意向申请','填写申请表，公司了解与筛选'],
+  ['考察沟通','总部及门店实地考察，了解合作政策'],
+  ['签约合作','签订协议，启动区域市场分析'],
+  ['启动规划','确定目标、策略与计划'],
+  ['门店团队建设','选址建设、15天培训'],
+  ['经营发展','按目标执行，督导支持']
+];
+const COMMON_DELIVER=[
+  '经营管理与业务发展宝典','选址评估报告','装修与陈列方案','开业导入计划',
+  '运营数据报表','营销活动方案','培训考核资料','持续督导支持'
+];
+/* 通用团队岗位（单店） */
+const COMMON_TEAM=[
+  ['🧑‍💼','店长','统筹经营、平台活动、团队管理与目标达成'],
+  ['💐','花艺师','花束制作、产品出品、品质与新鲜度把控'],
+  ['💬','客服','接单咨询、订单跟进、售后与评价维护'],
+  ['🛵','履约配送','同城配送、节日高峰履约协调'],
+  ['🧑‍🤝‍🧑','大节兼职','情人节、女神节、七夕等高峰人手补充']
+];
+
+/* ============ 6 个商品详情数据 ============ */
+const productDetails={
+  eval:{
+    icon:'📋', cat:'开店评估', cover:'linear-gradient(135deg,#fce7f3,#fbcfe8)', price:'顾问评估',
+    name:'开店评估包',
+    sub:'1对1诊断你的城市、预算和经营基础，判断是否适合做线上花店、该选哪条合作路径，先评估再投入，避免盲目决策。',
+    tags:['城市市场分析','选址评估','投入测算','模式匹配'],
+    valuePoints:[
+      ['📊','先评估再投入','用真实数据判断城市和点位，避免凭感觉开店、走弯路。'],
+      ['📍','科学选址','HBR算法建模，找流量高、成本低的最佳点位。'],
+      ['🧮','投入透明','拆解完整投入结构，结合预算匹配合作模式。'],
+      ['🧭','路径清晰','判断适合哪条路径，不盲目推荐更贵的方案。']
+    ],
+    services:[
+      ['📊','var(--rose-soft)','区域市场分析',['人口结构与消费能力','线上鲜花需求规模','本地竞争格局','头部门店表现','市场空白判断','进入时机评估']],
+      ['📍','var(--green-soft)','科学选址评估',['HBR算法建模','20余项数据指标','客群分布分析','点位流量测算','租金成本评估','选址建店建议']],
+      ['🧮','var(--purple-soft)','投入与模式匹配',['投入结构拆解','风险点提示','合作模式匹配','回报周期参考','现金流建议','团队配置建议']]
+    ],
+    team:[
+      ['🧑‍💼','市场顾问','负责区域市场与竞争分析'],
+      ['📍','选址专员','HBR建模与点位流量评估'],
+      ['🧮','投资顾问','投入测算与合作模式建议']
+    ],
+    stats:[['20+','评估数据指标'],['30+','覆盖省市'],['300+','门店经验沉淀'],['1对1','专属诊断']],
+    fit:{yes:['想入行但不确定可行性','有多个点位犹豫','预算有限想先评估','已有门店想判断升级空间'],
+         no:['只想获取免费资料','已决定无需评估','暂无任何投入计划']},
+    faq:[['评估包要收费吗？','评估为顾问一对一专业服务，具体方式由顾问沟通说明，不在公开页面展示。'],
+         ['评估需要多久？','通常在资料和沟通齐备后数个工作日内给出评估结论，复杂城市会适当延长。'],
+         ['评估后必须加盟吗？','不强制。评估是帮你判断是否适合，结论可作为你独立决策的参考。'],
+         ['能保证评估结论准确吗？','评估基于数据和经验给出专业判断，但市场存在不确定性，不做结果保证。'],
+         ['需要我提供什么资料？','顾问会告知所需城市、意向点位、预算和经营基础等信息，配合提供即可。']],
+    related:['standard','lianying','dyy']
+  },
+  standard:{
+    icon:'🏬', cat:'加盟服务', cover:'linear-gradient(135deg,#dbeafe,#bfdbfe)', price:'按方案报价',
+    name:'标准加盟店',
+    sub:'全案输出：从选址装修、花艺培训、系统工具、运营陪跑到冷链配送，帮你把线上花店开起来、做到区域前列。',
+    tags:['全案输出','15天培训','运营陪跑','冷链配送'],
+    valuePoints:[
+      ['🏗','全案输出','选址、装修、培训、系统、运营、配送一站式落地。'],
+      ['🎓','系统培训','15天集中培训店长、客服、花艺，考核合格上岗。'],
+      ['🛠','运营陪跑','保姆式运营，人均服务三店，开业全程陪跑。'],
+      ['❄️','供应链保障','云南直供、冷链配送，20000+花农稳定供货。']
+    ],
+    services:[
+      ['🏗','var(--blue-soft)','选址建店',['HBR科学选址','点位流量测算','规划与陈列设计','基础建设','物资规格清单','采购渠道建议']],
+      ['🎓','var(--rose-soft)','系统培训',['15天集中培训','店长客服花艺','经营管理宝典','实操演练','考核合格上岗','后续复训']],
+      ['🛠','var(--green-soft)','业务导入与运营',['开业前30天陪跑','保姆式运营','营销活动策划','每日任务','数据复盘优化','诊断优化会议']],
+      ['❄️','var(--purple-soft)','供应链支持',['云南产地直供','冷链配送','20000+花农','品质把控','价格稳定','减少中间环节']]
+    ],
+    stats:[['800+','经营宝典页数'],['15天','系统培训'],['4-10人','单店团队'],['20000+','合作花农']],
+    fit:{yes:['有合理投入能力、想做区域头部','认可品牌全流程赋能','能配合团队建设与执行','希望总部持续陪跑'],
+         no:['想一人小店轻松做','期望保证具体收益','无法组建团队','预算低于10万']},
+    faq:[['整体投入大概多少？','线上花店属轻资产、无需临街铺面，但整体投入通常10万起步，具体结合城市与方案由顾问评估。'],
+         ['多久能开业？','签约后按开业导入计划推进，通常在培训结业、建设完成后即可开业。'],
+         ['团队要几个人？','单店日常通常需4-10人，大节还需兼职人手，做区域头部更依赖团队。'],
+         ['加盟费包含什么？','含品牌、培训、系统、运营陪跑等，明细由顾问说明并写入合同。'],
+         ['花材必须从总部进吗？','核心花材走供应链，部分本地易耗材可就近补充，规则透明。'],
+         ['没有经验能做吗？','可以，15天系统培训加开业带教，帮助团队掌握经营与制作。']],
+    related:['regional','dyy','supply','eval']
+  },
+  regional:{
+    icon:'👑', cat:'区域合作', cover:'linear-gradient(135deg,#fef3c7,#fde68a)', price:'面议',
+    name:'区域头部加盟',
+    sub:'面向多店布局与区域市场，享区域保护与重点资源，目标是成为区域线上头部，适合有扩张野心的经营者。',
+    tags:['区域保护','多店布局','重点资源','分成政策'],
+    valuePoints:[
+      ['🛡','区域保护','约定独家经营区域，避免内部同质化竞争。'],
+      ['👑','头部目标','以区域线上头部为目标，集中资源重点突破。'],
+      ['🌟','资源倾斜','享运营、供应链、营销资源重点倾斜。'],
+      ['🏬','多店复制','标准化体系支撑多店快速复制扩张。']
+    ],
+    services:[
+      ['🗺','var(--rose-soft)','区域规划',['区域市场分析','竞争格局研判','布点策略','头部目标拆解','节奏排期','投入测算']],
+      ['🛡','var(--green-soft)','区域保护与政策',['独家区域保护','分成政策','资源重点倾斜','合作条件约定','权益清单','长期发展机制']],
+      ['🏬','var(--purple-soft)','多店运营支持',['多店管理体系','专属运营小组','人才培养','标准化复制','数据看板','督导巡店']]
+    ],
+    team:[
+      ['🧑‍💼','区域负责人','统筹多店经营与区域目标'],
+      ['🛠','专属运营小组','多店运营与营销支持'],
+      ['🧑‍🏫','培训督导','人才培养与标准化落地']
+    ],
+    stats:[['第一','区域头部占比'],['20%','单产领先'],['专属','运营小组'],['300+','品牌门店']],
+    fit:{yes:['有资金和团队、想做区域头部','计划多店或区域代理','具备管理经验','追求长期规模发展'],
+         no:['只规划单店','投入能力有限','追求短期快速回本']},
+    faq:[['区域怎么划分？','结合城市、商圈和经营目标，由双方在启动规划中明确并写入合同。'],
+         ['需要什么资质？','需具备相应投资能力、团队与管理能力，认可品牌理念与执行策略。'],
+         ['投入会更高吗？','多店与区域布局投入高于单店，具体由顾问结合区域方案说明。'],
+         ['多店如何管理？','总部提供多店管理体系、专属小组和标准化复制支持。'],
+         ['区域保护如何保障？','保护范围和权益写入合同，按约定执行。']],
+    related:['standard','supply','eval']
+  },
+  lianying:{
+    icon:'🌱', cat:'联营合作', cover:'linear-gradient(135deg,#d1fae5,#a7f3d0)', price:'顾问评估',
+    name:'轻量联营',
+    sub:'轻量合作模型，适合小店和下沉市场，联营共建、标准化支持，无需临街铺面，房租成本更低。',
+    tags:['轻量合作','下沉市场','标准化支持','联营共建'],
+    valuePoints:[
+      ['🏠','轻量合作','以更轻的门店模型起步，无需临街铺面，房租成本低。'],
+      ['📋','标准化体系','门店方案、工具、流程标准化，降低试错。'],
+      ['🤝','联营共建','与总部共建共享，运营指导持续跟进。'],
+      ['📈','可升级','经营达标后可升级到标准加盟或区域合作。']
+    ],
+    services:[
+      ['🏠','var(--green-soft)','轻量建店',['小店模型','轻资产布局','无需临街铺面','房租成本低','点位建议','物资清单']],
+      ['📋','var(--rose-soft)','标准化支持',['系统工具','标准培训','运营指导','经营规范','营销素材','数据跟踪']],
+      ['🤝','var(--purple-soft)','联营共建',['联营规则','供应链协同','风险共担','阶段复盘','升级路径','区域资源对接']]
+    ],
+    stats:[['3000+','联营门店'],['标准化','体系输出'],['轻资产','门店模型'],['可升级','成长路径']],
+    fit:{yes:['小店或下沉市场经营者','想轻资产合作','认同标准化体系','有升级规划'],
+         no:['想做区域头部（建议标准/区域合作）','期望一人轻松做副业','无法配合执行']},
+    faq:[['联营和加盟有什么区别？','联营更轻、合作方式更灵活，标准加盟为全案输出，具体由顾问说明。'],
+         ['投入多少？','属轻资产，但并非几万元即可起店，整体投入通常10万起步，具体结合门店与城市评估。'],
+         ['有哪些支持？','提供系统工具、标准培训、运营指导、营销素材和供应链协同。'],
+         ['以后能升级吗？','可以，门店发展后可升级为标准加盟或区域合作。'],
+         ['联营也要组建团队吗？','需要基础团队，大节高峰更需要人手，总部会给出配置建议。']],
+    related:['standard','supply','eval']
+  },
+  supply:{
+    icon:'❄️', cat:'供应链', cover:'linear-gradient(135deg,#cffafe,#a5f3fc)', price:'按单结算',
+    name:'云南直供供应链',
+    sub:'依托云南基地与自有批发平台，20000+花农直供、冷链配送，也面向已有花店稳定供货。',
+    tags:['产地直采','冷链物流','批发平台','稳定供货'],
+    valuePoints:[
+      ['🌾','产地直采','云南基地、20000+花农，源头把控品质。'],
+      ['🚚','冷链配送','6小时内完成采摘到发货，全程保鲜。'],
+      ['💻','批发平台','在线选品、价格透明、按单结算。'],
+      ['📦','稳定供货','大节高峰也能保障花材稳定供应。']
+    ],
+    services:[
+      ['🌾','var(--green-soft)','产地直采',['云南基地','20000+花农','源头品质把控','分级筛选','减少中间环节','价格优势']],
+      ['🚚','var(--blue-soft)','冷链物流',['保鲜冷链','6小时采摘到发货','时效保障','新鲜度管理','全程温控','损耗控制']],
+      ['💻','var(--purple-soft)','批发平台',['在线选品','价格透明','按单结算','稳定供货','订单跟踪','售后保障']]
+    ],
+    team:[
+      ['🌾','采购团队','产地直采与品质分级'],
+      ['🚚','冷链物流','温控运输与时效保障'],
+      ['💻','平台客服','下单、结算与售后']
+    ],
+    stats:[['20000+','合作花农'],['6小时','采摘到发货'],['全程','冷链温控'],['30+','覆盖省市']],
+    fit:{yes:['已有花店需要稳定供货','加盟与联营门店','批发/供应链从业者'],
+         no:['普通零售消费者','只购买零售花束']},
+    faq:[['花材新鲜吗？','产地直采、冷链配送，6小时内完成采摘到发货，保障新鲜。'],
+         ['有起订量吗？','具体起订与结算方式由顾问结合合作类型说明。'],
+         ['配送范围？','业务覆盖全国多数省市，具体区域可咨询顾问。'],
+         ['价格怎么算？','批发平台价格透明、按单结算，减少中间加价。'],
+         ['大节会断货吗？','大节提前备货，平台会发布备货计划，保障供应。']],
+    related:['standard','lianying','eval']
+  },
+  dyy:{
+    icon:'📈', cat:'代运营', cover:'linear-gradient(135deg,#ede9fe,#ddd6fe)', price:'按服务期',
+    name:'美团 / 淘宝代运营',
+    sub:'美团本地店铺与淘宝电商店铺托管，按目标做线上增长，适合不会做平台、缺少运营团队的花店。',
+    tags:['美团店铺托管','淘宝店铺运营','商品上架','搜索优化','活动报名','数据复盘'],
+    valuePoints:[
+      ['🛵','美团托管','美团店铺装修、排名、活动、评价一体化运营。'],
+      ['🛒','淘宝运营','淘宝/天猫店铺搭建、商品、搜索、推广一体化。'],
+      ['📊','数据驱动','曝光转化监测，每周简报、每月复盘。'],
+      ['🧑‍🏫','带教团队','运营带教，服务期结束可由自有团队接手。']
+    ],
+    services:[
+      ['🛵','var(--rose-soft)','美团 / 本地生活',['店铺装修与菜单搭建','关键词与排名优化','活动报名与营销','评价管理','竞价管理','订单转化优化']],
+      ['🛒','var(--purple-soft)','淘宝 / 电商平台',['店铺装修与详情页','商品上架与标题优化','搜索流量优化','推广投放管理','大促活动报名','客服与转化提升']],
+      ['📊','var(--green-soft)','数据与复盘',['曝光转化监测','每周简报','每月复盘','问题诊断','策略调整','带教自有团队']]
+    ],
+    plans:[
+      ['基础托管版',[['美团店铺基础运营',1],['商品与活动管理',1],['月度数据报表',1],['淘宝店铺运营',0],['推广投放管理',0]]],
+      ['增长版',[['基础托管全部内容',1],['淘宝店铺运营',1],['搜索与推广方案',1],['平台大促活动',1],['双平台全案',0]]],
+      ['全案版',[['增长版全部内容',1],['美团淘宝双平台全案',1],['专属运营小组',1],['深度带教交接',1]]]
+    ],
+    team:[
+      ['🛵','美团运营','美团本地店铺日常运营'],
+      ['🛒','淘宝运营','淘宝/天猫店铺运营'],
+      ['📊','数据专员','投放监测与复盘'],
+      ['🧑‍🏫','带教顾问','自有团队带教交接']
+    ],
+    stats:[['3店','人均服务'],['5.43%','店均推广投入'],['70%','大节优秀率'],['第一','平台运营表现']],
+    fit:{yes:['有门店但不会做线上','没有专职运营','想提升平台订单','愿意配合平台运营'],
+         no:['门店出品不稳定','完全无法配合','期望保证具体销量','预算无法覆盖服务期']},
+    faq:[['账号要交给你们吗？','通过平台官方授权协作，主账号仍由你掌握，服务结束可收回权限。'],
+         ['广告费包含在服务费里吗？','服务费与推广费用分开，推广预算由你设定，消耗透明可查。'],
+         ['能保证多少订单吗？','不承诺具体销量，结果受城市、门店基础、预算和配合度影响。'],
+         ['服务期结束怎么办？','可续约，也可由带教后的自有团队接手，完整交接不锁定账号。'],
+         ['美团和淘宝都要做吗？','可按门店阶段选择单平台或双平台，顾问会结合目标给出建议。']],
+    related:['standard','eval','supply']
+  }
+};
+
+/* ============ 详情页渲染 ============ */
+const detailPage=document.getElementById('detailPage');
+const dContent=document.getElementById('dContent');
+function svcHtml(s){
+  return '<div class="d-svc-card"><div class="ic" style="background:'+s[1]+'">'+s[0]+'</div><h4>'+s[2]+'</h4><ul>'+
+    s[3].map(i=>'<li>'+i+'</li>').join('')+'</ul></div>';
+}
+function renderDetail(key){
+  const d=productDetails[key]; if(!d) return;
+  document.getElementById('dCrumb').innerHTML='首页 / '+d.cat+' / <b>'+d.name+'</b>';
+  let h='';
+  // 主信息
+  h+='<div class="d-hero"><div class="d-cover" style="background:'+d.cover+'">'+d.icon+'</div><div>'+
+    '<span class="d-cat">'+d.cat+'</span><div class="d-name">'+d.name+'</div>'+
+    '<p class="d-sub">'+d.sub+'</p>'+
+    '<div class="d-tags">'+d.tags.map(t=>'<span>'+t+'</span>').join('')+'</div>'+
+    '<div class="d-price"><span class="p">'+d.price+'</span><span class="u">具体由顾问结合城市与方案评估</span></div>'+
+    '<div class="d-actions"><button class="d-btn primary" data-goto="dLead">立即咨询</button>'+
+    '<button class="d-btn ghost" data-toast="请拨打 400-969-2279（工作日 9:00–18:00）">📞 400-969-2279</button></div></div></div>';
+  // 核心价值
+  if(d.valuePoints){
+    h+='<div class="d-section"><h3>核心价值</h3><p class="d-sec-sub">选择这项服务，你能得到什么。</p><div class="d-value">'+
+      d.valuePoints.map(v=>'<div class="vp"><div class="ic">'+v[0]+'</div><div><strong>'+v[1]+'</strong><span>'+v[2]+'</span></div></div>').join('')+
+      '</div></div>';
+  }
+  // 服务内容
+  h+='<div class="d-section"><h3>服务内容</h3><p class="d-sec-sub">系统化、标准化的专业支持。</p><div class="d-svc">'+
+    d.services.map(svcHtml).join('')+'</div></div>';
+  // 数据支撑
+  if(d.stats){
+    h+='<div class="d-section"><h3>数据支撑</h3><p class="d-sec-sub">来自体系沉淀与平台表现的真实数据。</p><div class="d-stats">'+
+      d.stats.map(s=>'<div class="d-stat"><div class="n">'+s[0]+'</div><div class="l">'+s[1]+'</div></div>').join('')+
+      '</div></div>';
+  }
+  // 套餐（如有）
+  if(d.plans){
+    h+='<div class="d-section"><h3>服务套餐</h3><p class="d-sec-sub">按门店阶段选择，可升级；价格以顾问正式报价与合同为准。</p><div class="d-plans">'+
+      d.plans.map((p,i)=>'<div class="plan-card'+(i===1?' hot':'')+'">'+(i===1?'<span class="hot-tag">推荐</span>':'')+
+        '<div class="pn">'+p[0]+'</div><div class="pp">顾问报价<small> / 服务期</small></div><ul>'+
+        p[1].map(f=>'<li class="'+(f[1]?'':'no')+'">'+f[0]+'</li>').join('')+'</ul></div>').join('')+'</div></div>';
+  }
+  // 流程
+  h+='<div class="d-section"><h3>合作服务流程</h3><p class="d-sec-sub">节奏清晰、节点可查。</p><div class="d-flow">'+
+    COMMON_FLOW.map((f,i)=>'<div class="st"><div class="n">'+(i+1)+'</div><strong>'+f[0]+'</strong><span>'+f[1]+'</span></div>').join('')+
+    '</div></div>';
+  // 团队配置
+  const team=d.team||COMMON_TEAM;
+  h+='<div class="d-section"><h3>团队配置</h3><p class="d-sec-sub">做区域头部需要团队，大节高峰更要人手。</p><div class="d-team"><ul>'+
+    team.map(t=>'<li><span class="ic">'+t[0]+'</span><b>'+t[1]+'</b><br><span>'+t[2]+'</span></li>').join('')+
+    '</ul><div class="team-note">单店日常通常配置 4–10 人，节假日另需兼职 2–15 人；具体岗位与人数由顾问结合城市和目标给出建议。</div></div></div>';
+  // 适合
+  h+='<div class="d-section"><h3>适合 / 需先沟通</h3><p class="d-sec-sub">先判断匹配度，避免盲目投入。</p><div class="d-fit">'+
+    '<div class="fit-card yes"><h4>适合这样的经营者</h4><ul>'+d.fit.yes.map(i=>'<li>'+i+'</li>').join('')+'</ul></div>'+
+    '<div class="fit-card no"><h4>需要先沟通的情况</h4><ul>'+d.fit.no.map(i=>'<li>'+i+'</li>').join('')+'</ul></div></div></div>';
+  // 交付物
+  h+='<div class="d-section"><h3>标准交付物</h3><p class="d-sec-sub">节点可核对。</p><div class="d-deliver"><ul>'+
+    COMMON_DELIVER.map(i=>'<li>'+i+'</li>').join('')+'</ul></div></div>';
+  // FAQ
+  h+='<div class="d-section d-faq"><h3>常见问题</h3><p class="d-sec-sub">签约前大家最关心的问题。</p>'+
+    d.faq.map((f,i)=>'<div class="faq"><div class="faq-q"><span class="qn">'+(i+1)+'</span><span>'+f[0]+
+      '</span><span class="arrow">▾</span></div><div class="faq-a"><p>'+f[1]+'</p></div></div>').join('')+'</div>';
+  // 关联商品
+  h+='<div class="d-section"><h3>相关服务</h3><p class="d-sec-sub">点击可查看对应详情。</p><div class="d-svc">'+
+    d.related.map(k=>{const r=productDetails[k];return '<div class="d-svc-card" data-detail="'+k+'" style="cursor:pointer">'+
+      '<div class="ic" style="background:'+r.cover+'">'+r.icon+'</div><h4>'+r.name+'</h4><ul><li>'+r.sub+'</li></ul></div>';}).join('')+
+    '</div></div>';
+  // 留资
+  h+='<div class="d-section"><div class="d-lead" id="dLead"><h3>预约 1 对 1 咨询</h3>'+
+    '<p>留下信息，顾问将结合你的城市、现状和目标给出建议，1 个工作日内联系。</p>'+
+    '<form class="d-lead-form" id="dLeadForm"><div class="f"><label>您的称呼</label><input type="text" required placeholder="怎么称呼您"></div>'+
+    '<div class="f"><label>手机号码</label><input type="tel" required placeholder="用于回电"></div>'+
+    '<div class="f"><label>微信号</label><input type="text" placeholder="选填，方便顾问添加您"></div>'+
+    '<button type="submit">提交需求</button></form>'+
+    '<div class="d-risk">⚠ 风险提示：本页服务内容为原型示意，正式合作以双方签订合同为准；经营效果受城市、门店基础、预算及配合度等因素影响，存在个体差异，不构成销量或收益承诺，公开页面不展示具体费用。</div></div></div>';
+  dContent.innerHTML=h;
+}
+
+/* ============ 主题聚合页渲染 ============ */
+function renderTopic(i){
+  const t=topics[i]; if(!t) return;
+  document.getElementById('dCrumb').innerHTML='首页 / 主题 / <b>'+t.title+'</b>';
+  let h='';
+  // 主题头部
+  h+='<div class="t-hero"><div class="t-heroic" style="background:'+t.bg+';color:'+t.color+'">'+t.icon+'</div><div>'+
+    '<span class="d-cat">主题聚合页</span><div class="d-name">'+t.title+'</div>'+
+    '<p class="d-sub">'+t.desc+'</p></div></div>';
+  // 权威解答
+  h+='<div class="d-section"><h3>权威解答</h3><p class="d-sec-sub">针对这个问题，先看核心结论。</p>'+
+    '<div class="t-answer">'+t.answer+'</div><ul class="t-points">'+
+    t.points.map(p=>'<li>'+p+'</li>').join('')+'</ul></div>';
+  // 对应服务
+  h+='<div class="d-section"><h3>对应服务</h3><p class="d-sec-sub">这个主题下可选择的服务，点击查看商品详情。</p><div class="d-svc">'+
+    t.keys.map(k=>{const p=productDetails[k];return '<div class="d-svc-card" data-detail="'+k+'" style="cursor:pointer">'+
+      '<div class="ic" style="background:'+p.cover+'">'+p.icon+'</div><h4>'+p.name+'</h4><ul><li>'+p.sub+'</li></ul></div>';}).join('')+
+    '</div></div>';
+  // 延伸阅读
+  h+='<div class="d-section"><h3>延伸阅读</h3><p class="d-sec-sub">相关干货与讨论。</p><ul class="t-reads">'+
+    t.reads.map(r=>'<li>📄 '+r+'</li>').join('')+'</ul></div>';
+  // 咨询
+  h+='<div class="d-section"><div class="d-lead"><h3>还有疑问？预约 1 对 1 咨询</h3>'+
+    '<p>服务热线 400-969-2279（工作日 9:00–18:00），或留下信息，顾问 1 个工作日内联系。</p>'+
+    '<form class="d-lead-form" id="dLeadForm"><div class="f"><label>您的称呼</label><input type="text" required placeholder="怎么称呼您"></div>'+
+    '<div class="f"><label>手机号码</label><input type="tel" required placeholder="用于回电"></div>'+
+    '<div class="f"><label>微信号</label><input type="text" placeholder="选填，方便顾问添加您"></div>'+
+    '<button type="submit">提交需求</button></form>'+
+    '<div class="d-risk">⚠ 本页为原型示意，正式合作以合同为准；不构成销量或收益承诺，公开页面不展示具体费用。</div></div></div>';
+  dContent.innerHTML=h;
+}
+
+/* ============ 文章页渲染 ============ */
+const TAB_LABEL={t1:'精华干货',t2:'论坛',t3:'问答',t4:'客户体验'};
+function renderPost(tab,idx){
+  const p=posts[tab]&&posts[tab][idx]; if(!p) return;
+  document.getElementById('dCrumb').innerHTML='首页 / '+TAB_LABEL[tab]+' / <b>文章</b>';
+  let h='<div class="p-article">'+
+    '<span class="d-cat">'+TAB_LABEL[tab]+'</span>'+
+    '<div class="d-name">'+p.title+'</div>'+
+    '<div class="p-meta"><span>'+p.icon+' '+p.meta[0]+'</span><span>'+p.meta[1]+'</span></div>'+
+    '<div class="p-body">'+p.body.map(par=>'<p>'+par+'</p>').join('')+'</div></div>';
+  const rel=productDetails[p.dk];
+  h+='<div class="d-section"><h3>相关服务</h3><p class="d-sec-sub">看完文章，想进一步了解可点击查看。</p>'+
+    '<div class="d-svc"><div class="d-svc-card" data-detail="'+p.dk+'" style="cursor:pointer">'+
+    '<div class="ic" style="background:'+rel.cover+'">'+rel.icon+'</div><h4>'+rel.name+'</h4><ul><li>'+rel.sub+'</li></ul></div></div></div>';
+  h+='<div class="d-section"><div class="d-lead"><h3>还有疑问？预约 1 对 1 咨询</h3>'+
+    '<p>服务热线 400-969-2279（工作日 9:00–18:00），或留下信息，顾问 1 个工作日内联系。</p>'+
+    '<form class="d-lead-form" id="dLeadForm"><div class="f"><label>您的称呼</label><input type="text" required placeholder="怎么称呼您"></div>'+
+    '<div class="f"><label>手机号码</label><input type="tel" required placeholder="用于回电"></div>'+
+    '<div class="f"><label>微信号</label><input type="text" placeholder="选填，方便顾问添加您"></div>'+
+    '<button type="submit">提交需求</button></form>'+
+    '<div class="d-risk">⚠ 本页为原型示意，正式合作以合同为准；不构成销量或收益承诺，公开页面不展示具体费用。</div></div></div>';
+  dContent.innerHTML=h;
+}
+
+/* ============ 打开 / 返回 / 路由 ============ */
+function openDetail(key){
+  renderDetail(key);
+  detailPage.classList.add('open');
+  detailPage.scrollTop=0;
+  const hash='#/detail/'+key;
+  if(location.hash!==hash) history.pushState(null,'',hash);
+}
+function openTopic(i){
+  renderTopic(i);
+  detailPage.classList.add('open');
+  detailPage.scrollTop=0;
+  const hash='#/topic/'+i;
+  if(location.hash!==hash) history.pushState(null,'',hash);
+}
+function openPost(tab,idx){
+  renderPost(tab,idx);
+  detailPage.classList.add('open');
+  detailPage.scrollTop=0;
+  const hash='#/post/'+tab+'/'+idx;
+  if(location.hash!==hash) history.pushState(null,'',hash);
+}
+function closeOverlay(){
+  detailPage.classList.remove('open');
+  if(location.hash.startsWith('#/detail/')||location.hash.startsWith('#/topic/')||location.hash.startsWith('#/post/'))
+    history.pushState(null,'',location.pathname+location.search);
+}
+document.addEventListener('click',function(e){
+  const tp=e.target.closest('[data-topic]');
+  if(tp){ e.preventDefault(); openTopic(Number(tp.getAttribute('data-topic'))); return; }
+  const d=e.target.closest('[data-detail]');
+  if(d){ e.preventDefault(); openDetail(d.getAttribute('data-detail')); return; }
+  const pp=e.target.closest('[data-post]');
+  if(pp){ e.preventDefault(); const pid=pp.getAttribute('data-post').split(':'); openPost(pid[0],Number(pid[1])); return; }
+  const g=e.target.closest('[data-goto]');
+  if(g){ e.preventDefault();
+    const t=dContent.querySelector('#'+g.getAttribute('data-goto'));
+    if(t) t.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+});
+document.getElementById('dBack').addEventListener('click',closeOverlay);
+function routeFromHash(){
+  const h=location.hash;
+  let m=h.match(/^#\/detail\/(\w+)/);
+  if(m&&productDetails[m[1]]){ renderDetail(m[1]); detailPage.classList.add('open'); return; }
+  m=h.match(/^#\/topic\/(\d+)/);
+  if(m&&topics[m[1]]){ renderTopic(Number(m[1])); detailPage.classList.add('open'); return; }
+  m=h.match(/^#\/post\/(t\d)\/(\d+)/);
+  if(m&&posts[m[1]]&&posts[m[1]][m[2]]){ renderPost(m[1],Number(m[2])); detailPage.classList.add('open'); return; }
+  detailPage.classList.remove('open');
+}
+window.addEventListener('popstate',routeFromHash);
+routeFromHash();
+/* 详情页 FAQ 折叠（事件委托） */
+dContent.addEventListener('click',function(e){
+  const q=e.target.closest('.faq-q');
+  if(q){ q.closest('.faq').classList.toggle('open'); }
+});
+/* 详情页留资表单（事件委托） */
+dContent.addEventListener('submit',function(e){
+  if(e.target.id==='dLeadForm'){
+    e.preventDefault();
+    toast('✅ 提交成功，顾问将在 1 个工作日内与您联系');
+    e.target.reset();
+  }
+});
+</script>
+</body>
+</html>
